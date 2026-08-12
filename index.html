@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>향로 속에 담긴 백제의 이상세계 — 백제인들은 어떤 세상을 꿈꾸었을까?</title>
+  <meta name="description" content="백제금동대향로의 12개 섹션 수직 스크롤 인터랙티브 웹전시. 백제인들의 예술, 세계관, 5악사의 소리와 향을 탐험해보세요.">
+  <meta property="og:title" content="향로 속에 담긴 백제의 이상세계">
+  <meta property="og:description" content="백제금동대향로 속 이상세계를 탐험하는 몰입형 웹콘텐츠">
+  <meta property="og:type" content="website">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./styles/main.css">
+  <link rel="stylesheet" href="./styles/sections.css">
+  <link rel="stylesheet" href="./styles/interactive.css">
+</head>
+<body>
+
+  <!-- Ambient Light & Smoke Canvases -->
+  <canvas id="ambient-canvas"></canvas>
+  <canvas id="smoke-canvas"></canvas>
+
+  <!-- Navigation Dot Tracker -->
+  <nav class="nav-tracker" id="nav-tracker" aria-label="전시 섹션 내비게이션"></nav>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <a href="#sec-01" class="brand-logo">
+      <span>백제금동대향로</span>
+      <span class="badge">웹전시</span>
+    </a>
+    <div class="header-controls">
+      <button class="icon-btn" id="sound-toggle-btn" aria-label="음향 토글">
+        <span class="btn-icon">🎵</span>
+        <span class="btn-label">사운드 OFF</span>
+      </button>
+      <button class="icon-btn" id="toc-toggle-btn" aria-label="목차 보기">
+        <span class="btn-icon">☰</span>
+        <span class="btn-label">전시 목차</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- TOC Drawer Modal -->
+  <div class="toc-modal" id="toc-modal">
+    <div class="toc-content">
+      <h2 class="toc-title">전시 목차 (Exhibition Navigation)</h2>
+      <ul class="toc-list" id="toc-list"></ul>
+      <button class="icon-btn" id="toc-close-btn" style="margin-top: 2rem;">닫기</button>
+    </div>
+  </div>
+
+  <!-- App Main Content Container -->
+  <main id="app">
+
+    <!-- SECTION 01 — INTRO -->
+    <section class="exhibition-section" id="sec-01">
+      <div class="section-content">
+        <span class="section-number">SECTION 01</span>
+        <h1 class="section-title">향로 속에 담긴 백제의 이상세계</h1>
+        <h2 class="section-subtitle">백제인들은 어떤 세상을 꿈꾸었을까?</h2>
+        
+        <div class="hero-visual">
+          <img src="./assets/images/hero.jpg" alt="백제금동대향로 전체 모습" class="hero-img">
+        </div>
+
+        <p class="section-quote">
+          “1,400여 년 전, 백제 사람들은 하나의 향로 안에 자신들이 꿈꾸던 세계를 만들었습니다.”
+        </p>
+
+        <div class="scroll-indicator">
+          <span>스크롤하여 향로 속으로 들어가 보세요</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M19 12l-7 7-7-7"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 — 발견 -->
+    <section class="exhibition-section" id="sec-02">
+      <div class="section-content">
+        <span class="section-number">SECTION 02</span>
+        <h2 class="section-title">우연히 발견된 백제의 작은 우주</h2>
+        <p class="section-description">
+          백제금동대향로는 1993년 충청남도 부여 능산리 절터에서 발견되었습니다.<br>
+          오랜 시간 땅속에 묻혀 있던 향로가 세상에 모습을 드러내면서 백제의 예술과 사상, 음악과 자연관을 보여주는 결정적 단서가 되었습니다.
+        </p>
+
+        <div class="info-cards-grid">
+          <div class="info-card">
+            <div class="card-label">명칭</div>
+            <div class="card-value">백제금동대향로 (국보 제287호)</div>
+          </div>
+          <div class="info-card">
+            <div class="card-label">시대</div>
+            <div class="card-value">백제 사비시대 (6세기 후반~7세기 초)</div>
+          </div>
+          <div class="info-card">
+            <div class="card-label">출토지</div>
+            <div class="card-value">충청남도 부여 능산리 절터</div>
+          </div>
+          <div class="info-card">
+            <div class="card-label">발견</div>
+            <div class="card-value">1993년 12월 12일</div>
+          </div>
+          <div class="info-card">
+            <div class="card-label">재질 및 크기</div>
+            <div class="card-value">금동 (높이 61.8cm, 무게 11.8kg)</div>
+          </div>
+          <div class="info-card">
+            <div class="card-label">소장처</div>
+            <div class="card-value">국립부여박물관</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03 — 하나의 향로, 하나의 세계 -->
+    <section class="exhibition-section" id="sec-03">
+      <div class="section-content">
+        <span class="section-number">SECTION 03</span>
+        <h2 class="section-title">하나의 향로 안에는 하나의 세계가 있습니다</h2>
+        <p class="section-description">
+          백제금동대향로를 아래에서 위로 바라보면 서로 다른 세계가 하나의 완벽한 수직 구조 안에서 결합되어 있습니다.
+        </p>
+
+        <div class="anatomy-grid">
+          <div class="anatomy-card" onclick="document.getElementById('sec-04').scrollIntoView({behavior:'smooth'})">
+            <h4>01. 용 (Dragon)</h4>
+            <p>세계를 떠받치는 수중 생명력의 출발점</p>
+          </div>
+          <div class="anatomy-card" onclick="document.getElementById('sec-05').scrollIntoView({behavior:'smooth'})">
+            <h4>02. 연꽃 (Lotus)</h4>
+            <p>현실에서 이상세계로 건너가는 맑은 경계</p>
+          </div>
+          <div class="anatomy-card" onclick="document.getElementById('sec-06').scrollIntoView({behavior:'smooth'})">
+            <h4>03. 산 (Sacred Mountain)</h4>
+            <p>사람, 동물, 음악이 함께 숨쉬는 도교적 산악</p>
+          </div>
+          <div class="anatomy-card" onclick="document.getElementById('sec-09').scrollIntoView({behavior:'smooth'})">
+            <h4>04. 봉황 (Phoenix)</h4>
+            <p>세계의 가장 높은 곳에 자리한 신성함의 조화</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 — 용 -->
+    <section class="exhibition-section" id="sec-04">
+      <div class="section-content">
+        <span class="section-number">SECTION 04</span>
+        <div class="spotlight-layout">
+          <div class="spotlight-visual">
+            <img src="./assets/images/dragon.jpg" alt="세계를 떠받치는 용 기단부">
+          </div>
+          <div class="spotlight-text">
+            <h2 class="section-title">세계를 떠받치는 용</h2>
+            <p class="section-description">
+              향로의 가장 아래에는 한 마리의 용이 몸을 크게 틀어 향로 전체를 떠받치고 있습니다.<br>
+              용은 물 속에서 피어올라 지상과 천상을 지탱하는 생명력의 연못이자 백제인 이상향의 굳건한 받침대입니다.
+            </p>
+            <p class="section-quote">
+              “왜 백제인은 이 세계의 가장 아래에 용을 두었을까요?”
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 — 연꽃 -->
+    <section class="exhibition-section" id="sec-05">
+      <div class="section-content">
+        <span class="section-number">SECTION 05</span>
+        <div class="spotlight-layout">
+          <div class="spotlight-text">
+            <h2 class="section-title">연꽃 위에서 새로운 세계가 시작됩니다</h2>
+            <p class="section-description">
+              용 위에는 활짝 펼쳐진 연꽃 형태의 몸체가 자리하고 있습니다.<br>
+              진흙 속에서 피어나 정화된 꽃을 피우는 연꽃은 하단의 물 세계와 상단의 신비로운 산악 세계를 잇는 거룩한 성소의 입구입니다.
+            </p>
+          </div>
+          <div class="spotlight-visual">
+            <img src="./assets/images/lotus.jpg" alt="연꽃 몸체">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06 & 07 — 산 & 산속의 존재들 탐색 -->
+    <section class="exhibition-section" id="sec-06">
+      <div class="section-content">
+        <span class="section-number">SECTION 06 & 07</span>
+        <h2 class="section-title">향로 위에 산이 솟아 있습니다</h2>
+        <p class="section-description">
+          향로의 뚜껑은 첩첩이 솟은 봉우리와 바위, 냇물, 나무가 숨쉬는 신비로운 산입니다.<br>
+          산속에는 16명의 사람과 39마리의 동물이 자연과 조화를 이루며 살아가고 있습니다.
+        </p>
+
+        <!-- Interactive Hotspot Container -->
+        <div class="explorer-container" id="explorer-box">
+          <div class="discovery-counter">
+            <span>발견 목록</span>
+            <strong id="discovery-count">0 / 8</strong>
+          </div>
+          <img src="./assets/images/mountain.jpg" alt="산악 뚜껑 세부" class="explorer-img">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08 — 음악 -->
+    <section class="exhibition-section" id="sec-08">
+      <div class="section-content">
+        <span class="section-number">SECTION 08</span>
+        <h2 class="section-title">백제의 이상세계에는 음악이 흐릅니다</h2>
+        <p class="section-description">
+          향로 산악 상단에는 5명의 악사가 악기를 연주하고 있습니다.<br>
+          백제의 이상세계는 고요히 멈춰있는 조각이 아니라, 천상의 율동과 맑은 소리가 귓가를 감싸는 생동하는 세계입니다.
+        </p>
+        <p style="font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 1rem;">
+          💡 카드를 클릭하여 5악사가 연주하는 상상 음향을 직접 들어보세요.
+        </p>
+
+        <div class="musicians-list">
+          <div class="musician-card" data-note="C4">
+            <div class="musician-icon">🎻</div>
+            <h4 class="musician-name">완함 연주자</h4>
+            <div class="musician-inst">완함 (원형 현악기)</div>
+            <p class="musician-desc">둥근 울림통에서 나오는 그윽하고 우아한 줄 소리</p>
+          </div>
+          <div class="musician-card" data-note="G3">
+            <div class="musician-icon">🎼</div>
+            <h4 class="musician-name">거문고 연주자</h4>
+            <div class="musician-inst">백제 거문고</div>
+            <p class="musician-desc">산천의 기운을 다스리는 깊은 성음의 울림</p>
+          </div>
+          <div class="musician-card" data-note="E4">
+            <div class="musician-icon">🪈</div>
+            <h4 class="musician-name">배소 연주자</h4>
+            <div class="musician-inst">배소 (팬파이프)</div>
+            <p class="musician-desc">여러 대나무 관이 빚어내는 청아한 바람 소리</p>
+          </div>
+          <div class="musician-card" data-note="G4">
+            <div class="musician-icon">🎵</div>
+            <h4 class="musician-name">적 연주자</h4>
+            <div class="musician-inst">적 (세로피리)</div>
+            <p class="musician-desc">하늘 높이 피어오르는 피리의 맑고 정갈한 음색</p>
+          </div>
+          <div class="musician-card" data-note="C3">
+            <div class="musician-icon">🥁</div>
+            <h4 class="musician-name">북 연주자</h4>
+            <div class="musician-inst">북 (타악기)</div>
+            <p class="musician-desc">이상향의 심장소리와 같은 웅장한 장단</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 09 — 봉황 -->
+    <section class="exhibition-section" id="sec-09">
+      <div class="section-content">
+        <span class="section-number">SECTION 09</span>
+        <div class="spotlight-layout">
+          <div class="spotlight-visual">
+            <img src="./assets/images/phoenix.jpg" alt="가장 높은 곳의 봉황">
+          </div>
+          <div class="spotlight-text">
+            <h2 class="section-title">가장 높은 곳에는 봉황이 있습니다</h2>
+            <p class="section-description">
+              산의 가장 정상에는 턱 밑에 여의주를 품고 날개를 활짝 펼친 봉황이 서 있습니다.<br>
+              봉황은 태평성대와 신성한 이상향을 상징하며, 아래의 용에서 시작된 세계가 가장 높은 조화의 정점에 도달했음을 보여줍니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10 — 향 연출 -->
+    <section class="exhibition-section" id="sec-10">
+      <div class="section-content">
+        <span class="section-number">SECTION 10</span>
+        <h2 class="section-title">향을 피우는 순간, 세계가 움직이기 시작합니다</h2>
+        <p class="section-description">
+          백제금동대향로는 관람용 조각에 머무르지 않고 실제로 향을 피우는 거룩한 의식의 도구였습니다.<br>
+          향을 피우면 산 사이 12개의 구멍에서 연기가 피어오르고, 정지되어 있던 세계는 비로소 안개 속에서 부활합니다.
+        </p>
+
+        <p class="section-quote">
+          “향이 피어오르면 산은 안개에 잠기고, 향로는 더 이상 하나의 물건이 아니라 하나의 풍경이 됩니다.”
+        </p>
+
+        <button class="incense-btn" id="incense-experience-btn">
+          <span>♨ 향 피우기 (Smoke Experience)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 11 — 백제인들은 어떤 세계를 꿈꾸었을까 -->
+    <section class="exhibition-section" id="sec-11">
+      <div class="section-content">
+        <span class="section-number">SECTION 11</span>
+        <h2 class="section-title">백제인들은 어떤 세상을 꿈꾸었을까?</h2>
+        <p class="section-description">
+          용의 생명력, 연꽃의 정화, 산과 인간·동물의 조화, 5악사의 가락, 봉황의 신성함, 그리고 향 연기.<br><br>
+          백제인들이 꿈꾸었던 이상세계는 자연과 인간이 대립하지 않고, 현실과 상상이 공존하며, 아름다운 예악(禮樂)과 평화가 영원히 흐르는 우주였습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 12 — ENDING -->
+    <section class="exhibition-section" id="sec-12">
+      <div class="section-content">
+        <span class="section-number">SECTION 12 — ENDING</span>
+        <h2 class="section-title">작은 향로 속에 남겨진 하나의 세계</h2>
+        <p class="section-description">
+          1,400여 년의 세월을 뛰어넘어 지금도 우리에게 조용한 울림을 던지는 백제의 작은 우주.
+        </p>
+        <p class="section-quote">
+          “당신이라면 어떤 세계를 이상적인 세계라고 생각하나요?”
+        </p>
+
+        <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+          <button class="icon-btn active" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+            <span>↺ 처음부터 다시 탐험하기</span>
+          </button>
+        </div>
+
+        <footer style="margin-top: 4rem; color: var(--text-dim); font-size: 0.8rem;">
+          출처: 국립부여박물관 소장 백제금동대향로 (국보 제287호) | 제작: 백제 이상세계 인터랙티브 웹전시
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Main JavaScript Module -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

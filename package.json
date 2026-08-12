@@ -1,0 +1,19 @@
+{
+  "name": "baekje-ideal-world",
+  "version": "1.0.0",
+  "description": "향로 속에 담긴 백제의 이상세계 - 단일 페이지 인터랙티브 웹전시",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "baekje",
+    "incense-burner",
+    "interactive-exhibition",
+    "webgl",
+    "canvas",
+    "korean-history"
+  ],
+  "author": "",
+  "license": "MIT"
+}
